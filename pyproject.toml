@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nanoleaf-usb"
+version = "0.1.0"
+description = "Control the Nanoleaf PC Screen Mirror Lightstrip over USB (Linux & Windows)"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.8"
+# Linux talks to /dev/hidraw directly; everything else needs hidapi.
+dependencies = ["hidapi; sys_platform != 'linux'"]
+
+[project.scripts]
+nanoleaf = "nanoleaf:main"
+
+[tool.setuptools]
+py-modules = ["nanoleaf"]
