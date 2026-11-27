@@ -65,7 +65,10 @@ class HidapiTransport:
 
     def __init__(self):
         try:
-            import hid
+            if sys.platform.startswith("linux"):
+                import hidraw as hid  # hidapi's hidraw build; its default `hid` uses libusb on Linux
+            else:
+                import hid
         except ImportError:
             sys.exit("Missing dependency. Run:  pip install hidapi")
         devs = hid.enumerate(VID, PID)
